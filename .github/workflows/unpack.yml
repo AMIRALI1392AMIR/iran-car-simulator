@@ -1,0 +1,29 @@
+
+name: Extract Unity Project
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Extract project ZIP
+        run: |
+          unzip -q IRAN_CAR_SIMULATOR_Unity_Project.zip -d unpacked
+          cp -a unpacked/IRAN_CAR_SIMULATOR/. .
+
+      - name: Save extracted files
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git diff --cached --quiet || git commit -m "Extract Unity project"
+          git push
+          
